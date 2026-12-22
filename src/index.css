@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  /* Core Palette */
+  --color-ivory: #FAF9F6;
+  --color-ivory-surface: #FFFFFF;
+  --color-ivory-hairline: #E6E4DD;
+  --color-ink: #0D1025;
+  --color-ink-slate: #474B63;
+  --color-cobalt: #2541F2;
+  --color-cobalt-hover: #1B32CC;
+  --color-emerald-signal: #00C27A;
+  --color-emerald-tint: #E5FBF2;
+  --color-coral: #FF5429;
+  --color-coral-tint: #FFF0EC;
+  --color-amber-warm: #FFB800;
+
+  /* Typography */
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF9F6;
+    color: #0D1025;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-editorial-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* Subtle architectural blueprint dot grid (3.5% opacity) */
+.bg-editorial-grid {
+  background-image:
+    radial-gradient(rgba(13, 16, 37, 0.085) 1px, transparent 1px),
+    linear-gradient(to right, rgba(13, 16, 37, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 16, 37, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+  background-position: -1px -1px;
+}
+
+/* Infinite agency marquee with smooth hover pause */
+@keyframes regtale-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: regtale-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}
+
+/* Dark workspace subtle scrollbar */
+.workspace-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.workspace-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.workspace-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+.workspace-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}

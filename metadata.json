@@ -1,0 +1,6 @@
+{
+  "name": "RegTale — Regulatory Simulation OS",
+  "description": "India's Life Sciences Regulatory Simulation OS. Pair industry expert mentors with a live browser-based dossier simulator across eCTD 3.2.2, CTD, and ACTD.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
